@@ -1,0 +1,11 @@
+[package]
+name = "umber-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+egui = "0.37.0"
+umber-assets = { version = "0.1.0", path = "../umber-assets" }
+umber-core = { version = "0.1.0", path = "../umber-core" }
