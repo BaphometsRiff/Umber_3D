@@ -1,0 +1,4 @@
+[
+ {"command": "file.import", "params": {"path": "brand/umber-logo.svg", "x": 2120, "y": 900}},
+ {"command": "file.import", "params": {"path": "brand/umber-icon.svg", "x": 2600, "y": 900}}
+]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120">
+  <defs>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background (Optional: remove rect for transparent background) -->
+  <rect width="420" height="120" rx="12" fill="#0F172A"/>
+
+  <!-- Isometric Cube Group -->
+  <g transform="translate(25, 16)">
+    <!-- Left Face -->
+    <polygon points="44,44 44,88 6,66 6,22" fill="url(#leftFace)"/>
+    <!-- Right Face -->
+    <polygon points="44,44 82,22 82,66 44,88" fill="url(#rightFace)"/>
+
+    <!-- Top Face (Texel Grid) -->
+    <!-- Quadrant 1 (Top) -->
+    <polygon points="44,0 63,11 44,22 25,11" fill="#38BDF8"/>
+    <!-- Quadrant 2 (Left) -->
+    <polygon points="25,11 44,22 25,33 6,22" fill="#818CF8"/>
+    <!-- Quadrant 3 (Right) -->
+    <polygon points="63,11 82,22 63,33 44,22" fill="#22D3EE"/>
+    <!-- Quadrant 4 (Bottom - Highlighted Texel) -->
+    <polygon points="44,22 63,33 44,44 25,33" fill="#F472B6"/>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="125" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="700" fill="#F8FAFC" letter-spacing="-0.5">
+    Umber
+  </text>
+  <text x="127" y="88" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#94A3B8" letter-spacing="2.5">
+    3D SURFACE &amp; MATERIAL ENGINE
+  </text>
+</svg>

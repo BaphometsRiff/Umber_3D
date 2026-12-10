@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="256" height="256">
+  <defs>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 0)">
+    <polygon points="44,44 44,88 6,66 6,22" fill="url(#leftFace)"/>
+    <polygon points="44,44 82,22 82,66 44,88" fill="url(#rightFace)"/>
+    <polygon points="44,0 63,11 44,22 25,11" fill="#38BDF8"/>
+    <polygon points="25,11 44,22 25,33 6,22" fill="#818CF8"/>
+    <polygon points="63,11 82,22 63,33 44,22" fill="#22D3EE"/>
+    <polygon points="44,22 63,33 44,44 25,33" fill="#F472B6"/>
+  </g>
+</svg>
