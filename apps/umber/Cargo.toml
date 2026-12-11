@@ -1,0 +1,27 @@
+[package]
+name = "umber"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eframe = { version = "0.37.0", features = ["persistence"] }
+egui = "0.37.0"
+egui-wgpu = "0.37.0"
+env_logger = "0.11.11"
+glam = "0.34.3"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+log = "0.4.35"
+rfd = "0.18.0"
+serde_json = "1.0.154"
+serde = { version = "1.0.229", features = ["derive"] }
+umber-assets = { version = "0.1.0", path = "../../crates/umber-assets" }
+umber-core = { version = "0.1.0", path = "../../crates/umber-core" }
+umber-mesh = { version = "0.1.0", path = "../../crates/umber-mesh" }
+umber-render = { version = "0.1.0", path = "../../crates/umber-render" }
+umber-ui = { version = "0.1.0", path = "../../crates/umber-ui" }
+zip = { version = "9.6.0", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+half = "2.7.1"
