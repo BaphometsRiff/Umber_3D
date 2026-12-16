@@ -15,6 +15,11 @@
 //!                        the demo project with that file as its save target
 //!   --export <folder>    once everything has loaded, export textures there
 //!   --export-preset <p>  unreal, unity, gltf or separate (default: last used)
+//!   <file>               a .umber project or a mesh to open (what Windows
+//!                        passes when a file is opened with Umber)
+
+// Release builds are GUI apps: no console window behind them.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod document;
 mod environment;
@@ -77,6 +82,16 @@ fn parse_args() -> Args {
             "--project" => args.project = it.next().map(PathBuf::from),
             "--export" => args.export = it.next().map(PathBuf::from),
             "--export-preset" => args.export_preset = it.next(),
+            other if !other.starts_with("--") => {
+                let p = PathBuf::from(other);
+                if p.extension().is_some_and(|e| e.eq_ignore_ascii_case(project_file::EXTENSION)) {
+                    args.project = Some(p);
+                } else if mesh::is_mesh_path(&p) {
+                    args.mesh = Some(p);
+                } else {
+                    log::warn!("ignoring {other}: not a project or mesh");
+                }
+            }
             other => log::warn!("ignoring unknown argument {other}"),
         }
     }
