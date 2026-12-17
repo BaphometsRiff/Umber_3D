@@ -195,7 +195,35 @@ Command-line flags for testing: `--library <folder>`, `--apply <material>`,
 (lighting: a library HDRI whose name contains `name`, or a file), `--project <file.umber>` (opens
 it, or if it doesn't exist yet, starts the demo project with that file as the
 Ctrl+S target), `--export <folder>` (export textures once everything has
-loaded) with `--export-preset <unreal|unity|gltf|separate>`.
+loaded) with `--export-preset <unreal|unity|gltf|separate>`. A plain file
+path opens a `.umber` project or a mesh.
+
+## Windows installer
+
+```bash
+powershell -ExecutionPolicy Bypass -File installer/build.ps1
+```
+
+This builds Umber in release mode and writes `dist/Umber-Setup-<version>.exe`
+(about 8.5 MB). It needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+(`winget install JRSoftware.InnoSetup`); `-SkipBuild` reuses an existing
+`target/release/umber.exe`.
+
+The installer:
+
+- Installs for the current user, with no admin rights needed. It can install
+  for all users instead.
+- Adds a Start menu shortcut, and optionally a desktop shortcut.
+- Opens `.umber` files with Umber, and lists Umber under *Open with* for meshes.
+- Adds an uninstaller in *Settings → Apps*.
+
+Settings and the library list live in `%APPDATA%\Umber` and are kept on
+uninstall, so upgrades keep them. Running a newer installer over an older
+one upgrades it in place.
+
+`umber.exe` links the C runtime statically (`.cargo/config.toml`), so it needs
+no Visual C++ Redistributable. Release builds have no console window. The
+icon is embedded from `apps/umber/assets/icon.ico` by `apps/umber/build.rs`.
 
 ## Layout
 
@@ -205,6 +233,7 @@ loaded) with `--export-preset <unreal|unity|gltf|separate>`.
 | `apps/umber/src/project_file.rs` | The `.umber` project format; `document.rs` has New/Open/Save |
 | `apps/umber/src/start.rs` | Start screen and the recent-projects list |
 | `apps/umber/src/export.rs` | Texture export: engine presets, channel packing, PNG writing, Export window |
+| `installer/` | Windows installer: Inno Setup script (`umber.iss`) and `build.ps1` |
 | `crates/umber-core` | Document model: project, layers, blend modes, masks, material params |
 | `crates/umber-render` | wgpu renderer: viewport, PBR shader, camera, meshes, picking |
 | `crates/umber-render/src/environment.rs` | HDRI lighting: mip chain + SH irradiance (CPU), GGX prefilter (`env.wgsl`) |

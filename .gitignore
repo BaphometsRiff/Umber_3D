@@ -24,3 +24,6 @@
 Thumbs.db
 .idea/
 .vscode/
+
+# Installer output (installer/build.ps1)
+/dist/
